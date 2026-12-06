@@ -1,0 +1,53 @@
+{
+  "tiers": {
+    "1": [
+      { "category": "Liefde", "question": "Wat was je allereerste indruk van je partner — en wees eerlijk, ook als die niet zo positief was?" },
+      { "category": "Liefde", "question": "Wat is het meest romantische dat je ooit hebt gedaan zonder dat je partner het doorhad?" },
+      { "category": "Relaties", "question": "Welke gewoonte van je partner vond je in het begin schattig, maar vind je nu stiekem irritant?" },
+      { "category": "Liefde", "question": "Wie was je allereerste grote verliefdheid, en wat is er van die persoon geworden?" },
+      { "category": "Liefde", "question": "Welk liedje doet je altijd aan je partner denken — en waarom eigenlijk?" },
+      { "category": "Relaties", "question": "Over welke date of welk uitje heb je gelogen dat je het leuk vond?" },
+      { "category": "Relaties", "question": "Wat heb je ooit stiekem gegoogeld over je partner?" },
+      { "category": "Liefde", "question": "Wat is het meest gênante dat je ooit hebt gedaan om indruk te maken op iemand die je leuk vond?" },
+      { "category": "Relaties", "question": "Welke eigenschap van je schoonfamilie heb je ongemerkt overgenomen?" },
+      { "category": "Liefde", "question": "Op welk moment wist je zeker: met deze persoon wil ik verder?" }
+    ],
+    "2": [
+      { "category": "Carrière", "question": "Wanneer deed je voor het laatst op je werk alsof je druk bezig was? Wat deed je écht?" },
+      { "category": "Carrière", "question": "Welke collega zou je zonder aarzelen inruilen — en waarom?" },
+      { "category": "Carrière", "question": "Wat is de grootste fout die je ooit op je werk hebt gemaakt en nooit hebt opgebiecht?" },
+      { "category": "Carrière", "question": "Als geld geen rol speelde: welke baan zou je morgen opzeggen, en wat zou je dan gaan doen?" },
+      { "category": "Carrière", "question": "Welk verhaal over jezelf (op je cv, op een feestje) heb je mooier gemaakt dan het was?" },
+      { "category": "Persoonlijke groei", "question": "Welke slechte eigenschap van je ouders herken je in jezelf — en haat je stiekem?" },
+      { "category": "Persoonlijke groei", "question": "Wat weet je dat je aan jezelf moet veranderen, maar doe je gewoon niet?" },
+      { "category": "Persoonlijke groei", "question": "Op wie ben je stiekem jaloers — en waarom eigenlijk?" },
+      { "category": "Persoonlijke groei", "question": "Welke droom heb je opgegeven, en neem je jezelf dat kwalijk?" },
+      { "category": "Persoonlijke groei", "question": "Wat is het meest kinderachtige dat je het afgelopen jaar uit wraak hebt gedaan?" }
+    ],
+    "3": [
+      { "category": "Angsten", "question": "Wat is je grootste angst over jullie toekomst samen?" },
+      { "category": "Angsten", "question": "Waar lig je 's nachts wakker van, ook al vertel je het aan niemand?" },
+      { "category": "Angst", "question": "Wanneer voelde je je voor het laatst echt eenzaam, terwijl er mensen om je heen waren?" },
+      { "category": "Angsten", "question": "Wat ben je bang dat mensen over je zeggen zodra je de kamer uit loopt?" },
+      { "category": "Angst", "question": "Wat is het ergste dat je ooit tegen je partner hebt gezegd in een ruzie — en meende je het een beetje?" },
+      { "category": "Angsten", "question": "Welke angst uit je kindertijd ben je eigenlijk nooit kwijtgeraakt?" },
+      { "category": "Angst", "question": "Wat zou je partner over jou kunnen ontdekken dat jullie relatie écht op de proef zou stellen?" },
+      { "category": "Angsten", "question": "In welk opzicht ben je bang dat je precies zo wordt als een van je ouders?" },
+      { "category": "Angst", "question": "Wat is het moment in je leven waarop je het allerbangst bent geweest?" },
+      { "category": "Angsten", "question": "Welke beslissing in je leven heb je uit angst níét genomen?" }
+    ],
+    "4": [
+      { "category": "Duisternis", "question": "Wat is het slechtste dat je ooit hebt gedaan zonder dat iemand het weet?" },
+      { "category": "Duisternis", "question": "Wie zou je, als het zonder gevolgen kon, voorgoed uit je leven laten verdwijnen?" },
+      { "category": "Hel op aarde", "question": "Beschrijf jouw persoonlijke hel op aarde: waar ben je, met wie, en wat moet je tot in de eeuwigheid doen?" },
+      { "category": "Duisternis", "question": "Wat is de donkerste gedachte die je ooit hebt gehad over iemand van wie je houdt?" },
+      { "category": "Waanzin", "question": "Wat is het meest waanzinnige dat je ooit hebt gedaan waar je partner niets van weet?" },
+      { "category": "Duisternis", "question": "Welke leugen vertel je al zó lang dat je hem bijna zelf gelooft?" },
+      { "category": "Hel op aarde", "question": "Als je één beslissing in je leven ongedaan mocht maken: welke — en wie zou daardoor uit je leven verdwijnen?" },
+      { "category": "Waanzin", "question": "Wat is het meest gestoorde dat je ooit hebt gedacht toen je alleen thuis was?" },
+      { "category": "Waanzin", "question": "Wat zou je doen als je zeker wist dat je nooit gepakt zou worden?" },
+      { "category": "Duisternis", "question": "Wie heb je ooit echt pijn gedaan — en heb je daar eigenlijk spijt van?" },
+      { "category": "Hel op aarde", "question": "Welk geheim neem je mee in je graf? Vertel in elk geval de eerste zin." }
+    ]
+  }
+}
