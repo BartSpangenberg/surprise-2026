@@ -425,7 +425,7 @@ kbd { background: rgba(255, 255, 255, 0.2); padding: 1px 6px; border-radius: 4px
 .toast-title { font-weight: 900; font-size: 22px; }
 .toast-sub { font-size: 15px; opacity: 0.8; margin-top: 2px; }
 
-.bart-timer {
+.faas-timer {
   position: absolute;
   right: 20px;
   top: 150px;
@@ -437,10 +437,10 @@ kbd { background: rgba(255, 255, 255, 0.2); padding: 1px 6px; border-radius: 4px
   border-radius: 20px;
   padding: 10px 18px 10px 10px;
 }
-.bart-timer.show { display: flex; animation: rise 0.3s ease both; }
-.bart-timer img { width: 64px; height: 64px; animation: bounce 0.6s ease-in-out infinite; }
-.bart-count { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
-.bart-timer.urgent { background: rgba(153, 27, 27, 0.95); border-color: #f87171; animation: shake-x 0.25s linear infinite; }
+.faas-timer.show { display: flex; animation: rise 0.3s ease both; }
+.faas-timer img { width: 64px; height: 64px; animation: bounce 0.6s ease-in-out infinite; }
+.faas-count { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.faas-timer.urgent { background: rgba(153, 27, 27, 0.95); border-color: #f87171; animation: shake-x 0.25s linear infinite; }
 
 /* dark themes: lighter HUD hint */
 .theme-ai .hint, .theme-hell .hint, .theme-space .hint { background: rgba(255, 255, 255, 0.12); }

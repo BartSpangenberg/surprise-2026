@@ -124,9 +124,9 @@ export function playHole(world: World, ui: HTMLElement, params: HoleParams, onDo
       </div>
       <div class="badges" data-badges></div>
       <div class="toasts" data-toasts></div>
-      <div class="bart-timer" data-timer>
-        <img src="${headUrl('bart')}" alt="" />
-        <div><div class="label">Schiet op! Bart komt eraan…</div><div class="bart-count" data-timer-count>4</div></div>
+      <div class="faas-timer" data-timer>
+        <img src="${headUrl('faas')}" alt="" />
+        <div><div class="label">Schiet op! Faas komt eraan…</div><div class="faas-count" data-timer-count>4</div></div>
       </div>
       <div class="power" data-power><div class="power-fill" data-power-fill></div><span data-power-label></span></div>
       <div class="hint">Klik <b>ergens</b> en sleep naar achteren om te mikken · laat los om te slaan · <kbd>Esc</kbd> annuleert</div>

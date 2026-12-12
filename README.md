@@ -38,7 +38,7 @@ Landing in water or lava costs a penalty stroke and puts the ball back. The maxi
 ## Chaos (normal / total madness / off)
 
 - **Inverted controls** (only when Tom plays): the arrow shows where the ball will really go.
-- **Bart**: on roughly 1 in 3 shots, if you wait longer than 3 seconds, a countdown starts. When it runs out, Bart walks in and hits your ball to the worst spot he can find.
+- **Faas**: on roughly 1 in 3 shots, if you wait longer than 3 seconds, a countdown starts. When it runs out, Faas walks in and hits your ball to the worst spot he can find.
 - **Alien abduction**: a UFO beams up the ball mid-roll and drops it somewhere else.
 - **Wind**: a gust pushes the ball sideways for one shot.
 - **Ice**: the course is extra slippery for one shot.
@@ -48,7 +48,7 @@ Landing in water or lava costs a penalty stroke and puts the ball back. The maxi
 
 ## Adding photos
 
-Put images in `public/heads/<name>/<state>.png`. `.jpg`, `.jpeg` and `.webp` also work. The names are `tom`, `annemarie` and `bart`:
+Put images in `public/heads/<name>/<state>.png`. `.jpg`, `.jpeg` and `.webp` also work. The names are `tom`, `annemarie` and `faas`:
 
 ```
 public/heads/tom/ready.png        ready to be hit
@@ -57,7 +57,7 @@ public/heads/tom/far.png          far from the hole
 public/heads/tom/medium.png       medium distance
 public/heads/tom/close.png        close to the hole
 public/heads/annemarie/...        (the same five files)
-public/heads/bart/ready.png       Bart's head (only ready is needed)
+public/heads/faas/ready.png       Faas's head (only ready is needed)
 ```
 
 Photos are automatically cropped to a circle (centred). Any image that is missing is replaced by a placeholder.
@@ -76,6 +76,6 @@ Photos are automatically cropped to a circle (centred). Any image that is missin
 ## Dev shortcuts (only in `npm run dev`)
 
 - `#hole=5`: play hole 5 directly (`&chaos=insane` for more chaos)
-- `#hole=1&force=bart`: trigger an event right away (`bart`, `ufo`, `quake`, `shy`, `wind`, `ice`, `drunk`, `inverted`)
+- `#hole=1&force=faas`: trigger an event right away (`faas`, `ufo`, `quake`, `shy`, `wind`, `ice`, `drunk`, `inverted`)
 - `#confess=4`: show a level-4 confession
 - `#victory=9`: show the victory screen for 9 holes

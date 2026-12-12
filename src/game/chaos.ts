@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Ball } from './ball';
 import type { BuiltHole, V2 } from './course';
 import { CUP_R } from './course';
-import { makeBart, makeUfo } from './characters';
+import { makeFaas, makeUfo } from './characters';
 import type { HeadState, PlayerId } from '../heads';
 
 export type ChaosLevel = 'off' | 'normal' | 'insane';
@@ -20,25 +20,25 @@ export interface ChaosHost {
   camera: THREE.PerspectiveCamera;
   toast(emoji: string, title: string, sub?: string, ms?: number): void;
   setBadges(badges: { icon: string; text: string; arrow?: number }[]): void;
-  /** Bart countdown: seconds left (null hides it). */
+  /** Faas countdown: seconds left (null hides it). */
   setTimer(secondsLeft: number | null): void;
   cancelAim(): void;
-  /** Bart hit the ball: show the "hit" face. */
+  /** Faas hit the ball: show the "hit" face. */
   onExternalHit(): void;
 }
 
 type Modifier = 'inverted' | 'wind' | 'ice' | 'drunk';
 type Anim = (dt: number, t: number) => boolean; // returns false when finished
 
-const PROBS: Record<Exclude<ChaosLevel, 'off'>, { mod: number; bart: number; abduct: number; quake: number; shy: number }> = {
-  normal: { mod: 0.3, bart: 1 / 3, abduct: 0.1, quake: 0.1, shy: 0.3 },
-  insane: { mod: 0.65, bart: 0.5, abduct: 0.22, quake: 0.2, shy: 0.6 },
+const PROBS: Record<Exclude<ChaosLevel, 'off'>, { mod: number; faas: number; abduct: number; quake: number; shy: number }> = {
+  normal: { mod: 0.3, faas: 1 / 3, abduct: 0.1, quake: 0.1, shy: 0.3 },
+  insane: { mod: 0.65, faas: 0.5, abduct: 0.22, quake: 0.2, shy: 0.6 },
 };
 
-const BART_GRACE = 3; // seconds before the timer appears
-const BART_COUNTDOWN = 4;
+const FAAS_GRACE = 3; // seconds before the timer appears
+const FAAS_COUNTDOWN = 4;
 
-const BART_QUOTES = [
+const FAAS_QUOTES = [
   'Je deed er te lang over!',
   'Ik help je even een handje.',
   'Fore! Oh… sorry.',
@@ -71,13 +71,13 @@ export class Chaos {
   wind: [number, number] | null = null;
   frictionMul = 1;
   drunk = false;
-  /** A scripted event (UFO, Bart) holds the ball: no physics, no aiming. */
+  /** A scripted event (UFO, Faas) holds the ball: no physics, no aiming. */
   busy = false;
   /** Face override while an event is in progress. */
   face: HeadState | null = null;
 
   private readonly p: (typeof PROBS)['normal'] | null;
-  private bartArmed = false;
+  private faasArmed = false;
   private idle = 0;
   private shake = 0;
   private rollT = 0;
@@ -99,15 +99,15 @@ export class Chaos {
     this.stopped = true;
     this.clearModifiers();
     this.pending = [];
-    this.bartArmed = false;
+    this.faasArmed = false;
     this.h.setTimer(null);
   }
 
   /** Forces an event right now (dev shortcut). */
   trigger(name: string) {
-    if (name === 'bart') {
-      this.bartArmed = true;
-      this.idle = BART_GRACE;
+    if (name === 'faas') {
+      this.faasArmed = true;
+      this.idle = FAAS_GRACE;
     } else if (name === 'ufo') this.abduct();
     else if (name === 'quake') this.quake();
     else if (name === 'shy') this.shyHole();
@@ -123,11 +123,11 @@ export class Chaos {
     this.clearModifiers();
     this.pending = [];
     this.idle = 0;
-    this.bartArmed = false;
+    this.faasArmed = false;
     this.h.setTimer(null);
     if (!this.p) return;
 
-    this.bartArmed = Math.random() < this.p.bart;
+    this.faasArmed = Math.random() < this.p.faas;
     // keep the very first stroke of a hole a bit calmer
     const modChance = strokes === 0 ? this.p.mod * 0.5 : this.p.mod;
     if (Math.random() < modChance) this.applyModifier(this.pickModifier());
@@ -136,7 +136,7 @@ export class Chaos {
 
   /** The player just hit the ball. */
   onShot() {
-    this.bartArmed = false;
+    this.faasArmed = false;
     this.h.setTimer(null);
     this.rollT = 0;
     this.pending = [];
@@ -166,17 +166,17 @@ export class Chaos {
       if (this.shyAvailable && cd < 2.6 && cd > CUP_R) this.shyHole();
     }
 
-    // Bart's countdown while the player hesitates
-    if (this.bartArmed && !ball.moving) {
+    // Faas's countdown while the player hesitates
+    if (this.faasArmed && !ball.moving) {
       this.idle += dt;
-      if (this.idle > BART_GRACE) {
-        const left = BART_GRACE + BART_COUNTDOWN - this.idle;
+      if (this.idle > FAAS_GRACE) {
+        const left = FAAS_GRACE + FAAS_COUNTDOWN - this.idle;
         this.h.setTimer(Math.max(0, left));
         if (left <= 0) {
-          this.bartArmed = false;
+          this.faasArmed = false;
           this.h.setTimer(null);
           if (aiming) this.h.cancelAim();
-          this.bart();
+          this.faas();
         }
       }
     }
@@ -328,10 +328,10 @@ export class Chaos {
     });
   }
 
-  private bart() {
+  private faas() {
     const { ball, built } = this.h;
     this.busy = true;
-    // Bart aims for the worst free spot he can find: as far from the cup as possible
+    // Faas aims for the worst free spot he can find: as far from the cup as possible
     const cupDist = (x: number, z: number) => Math.hypot(x - built.cup[0], z - built.cup[1]);
     const here = cupDist(ball.x, ball.z);
     let target: V2 | null = null;
@@ -358,35 +358,35 @@ export class Chaos {
     const tl = Math.hypot(tx, tz) || 1;
     // u points opposite to the shot (the swing sends the ball along -u)
     const u: V2 = [-tx / tl, -tz / tl];
-    // Bart faces f, his swing sends the ball to local +x = (f.z, -f.x) = -u
+    // Faas faces f, his swing sends the ball to local +x = (f.z, -f.x) = -u
     const f: V2 = [u[1], -u[0]];
     const stand = new THREE.Vector3(ball.x - f[0] * 1.75, 0, ball.z - f[1] * 1.75);
     const enter = new THREE.Vector3(stand.x - f[0] * 7 + u[0] * 3, 0, stand.z - f[1] * 7 + u[1] * 3);
-    const bart = makeBart();
-    bart.group.scale.setScalar(1.4);
-    bart.group.position.copy(enter);
-    built.group.add(bart.group);
-    const faceTo = (p: THREE.Vector3) => bart.group.lookAt(p.x, 0, p.z);
+    const faas = makeFaas();
+    faas.group.scale.setScalar(1.4);
+    faas.group.position.copy(enter);
+    built.group.add(faas.group);
+    const faceTo = (p: THREE.Vector3) => faas.group.lookAt(p.x, 0, p.z);
     faceTo(stand);
-    const quote = BART_QUOTES[Math.floor(Math.random() * BART_QUOTES.length)];
+    const quote = FAAS_QUOTES[Math.floor(Math.random() * FAAS_QUOTES.length)];
     let T = 0;
     let hit = false;
     this.anims.push((dt, t) => {
       T += dt;
       if (T < 1.4) {
-        bart.group.position.lerpVectors(enter, stand, clamp01(T / 1.4));
-        bart.setWalk(t, true);
+        faas.group.position.lerpVectors(enter, stand, clamp01(T / 1.4));
+        faas.setWalk(t, true);
       } else if (T < 2.1) {
         if (T - dt < 1.4) {
-          bart.group.position.copy(stand);
-          bart.group.lookAt(ball.x, 0, ball.z);
-          this.h.toast('🏌️', 'BART!', `“${quote}”`, 3000);
+          faas.group.position.copy(stand);
+          faas.group.lookAt(ball.x, 0, ball.z);
+          this.h.toast('🏌️', 'FAAS!', `“${quote}”`, 3000);
         }
-        bart.setWalk(t, false);
-        bart.setSwing(-2.3 * ease(clamp01((T - 1.4) / 0.7)));
+        faas.setWalk(t, false);
+        faas.setSwing(-2.3 * ease(clamp01((T - 1.4) / 0.7)));
       } else if (T < 2.35) {
         const k = clamp01((T - 2.1) / 0.25);
-        bart.setSwing(-2.3 + 3.9 * k);
+        faas.setSwing(-2.3 + 3.9 * k);
         if (!hit && k > 0.55) {
           hit = true;
           const spread = (Math.random() - 0.5) * 0.15;
@@ -400,18 +400,18 @@ export class Chaos {
           this.h.onExternalHit();
         }
       } else if (T < 3.1) {
-        bart.setSwing(1.6);
-        bart.group.position.y = Math.abs(Math.sin((T - 2.35) * 8)) * 0.4; // happy hops
+        faas.setSwing(1.6);
+        faas.group.position.y = Math.abs(Math.sin((T - 2.35) * 8)) * 0.4; // happy hops
       } else if (T < 4.6) {
         if (T - dt < 3.1) {
-          bart.group.position.y = 0;
+          faas.group.position.y = 0;
           faceTo(enter);
         }
-        bart.setSwing(0);
-        bart.setWalk(t, true);
-        bart.group.position.lerpVectors(stand, enter, clamp01((T - 3.1) / 1.5));
+        faas.setSwing(0);
+        faas.setWalk(t, true);
+        faas.group.position.lerpVectors(stand, enter, clamp01((T - 3.1) / 1.5));
       } else {
-        built.group.remove(bart.group);
+        built.group.remove(faas.group);
         return false;
       }
       return true;

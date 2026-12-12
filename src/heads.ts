@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
 export type PlayerId = 'tom' | 'annemarie';
-/** Bart is the uninvited guest who hits your ball back. */
-export type HeadId = PlayerId | 'bart';
+/** Faas is the uninvited guest who hits your ball back. */
+export type HeadId = PlayerId | 'faas';
 export type HeadState = 'ready' | 'hit' | 'far' | 'medium' | 'close';
 
 export const PLAYERS: PlayerId[] = ['tom', 'annemarie'];
@@ -14,10 +14,10 @@ const EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
 const PALETTE: Record<HeadId, { light: string; dark: string; ring: string }> = {
   tom: { light: '#7cc4ff', dark: '#1d4ed8', ring: '#1e3a8a' },
   annemarie: { light: '#ffb3d9', dark: '#db2777', ring: '#831843' },
-  bart: { light: '#a7f3a0', dark: '#16a34a', ring: '#14532d' },
+  faas: { light: '#a7f3a0', dark: '#16a34a', ring: '#14532d' },
 };
 
-const LABELS: Record<HeadId, string> = { tom: 'TOM', annemarie: 'ANNEMARIE', bart: 'BART' };
+const LABELS: Record<HeadId, string> = { tom: 'TOM', annemarie: 'ANNEMARIE', faas: 'FAAS' };
 
 const FACES: Record<HeadState, string> = {
   ready: '😏',
@@ -112,7 +112,7 @@ async function build(id: HeadId, state: HeadState): Promise<HTMLCanvasElement> {
 /** Loads (or generates) every head image. Call once at startup. */
 export async function preloadHeads(): Promise<void> {
   const jobs: Promise<void>[] = [];
-  for (const id of [...PLAYERS, 'bart'] as HeadId[]) {
+  for (const id of [...PLAYERS, 'faas'] as HeadId[]) {
     for (const state of HEAD_STATES) {
       jobs.push(build(id, state).then((c) => void canvases.set(key(id, state), c)));
     }

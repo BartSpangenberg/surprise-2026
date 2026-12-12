@@ -68,7 +68,7 @@ export function makeUfo(): Ufo {
   };
 }
 
-export interface Bart {
+export interface Faas {
   group: THREE.Group;
   /** Club swing angle: negative = backswing, positive = follow-through. */
   setSwing(a: number): void;
@@ -76,10 +76,10 @@ export interface Bart {
 }
 
 /**
- * Bart, a cartoon golfer. Facing direction is the group's local +z;
+ * Faas, a cartoon golfer. Facing direction is the group's local +z;
  * the swing sends the ball towards local +x.
  */
-export function makeBart(): Bart {
+export function makeFaas(): Faas {
   const group = new THREE.Group();
   const body = new THREE.Group();
   group.add(body);
@@ -96,7 +96,7 @@ export function makeBart(): Bart {
   }
   body.add(P.mesh(new THREE.CylinderGeometry(0.3, 0.28, 0.85, 12), shirt, 0, 1.28));
   // golf cap
-  const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: headTexture('bart', 'ready'), transparent: true }));
+  const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: headTexture('faas', 'ready'), transparent: true }));
   head.scale.set(0.95, 0.95, 1);
   head.position.y = 2.1;
   body.add(head);

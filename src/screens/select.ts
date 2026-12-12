@@ -4,7 +4,7 @@ import { CHAOS_LABELS, type ChaosLevel } from '../game/chaos';
 
 const CHAOS_HINTS: Record<ChaosLevel, string> = {
   off: 'Gewoon golf. Saai.',
-  normal: 'Aliens, Bart, wind en andere ellende.',
+  normal: 'Aliens, Faas, wind en andere ellende.',
   insane: 'Alles gaat mis. Constant.',
 };
 
