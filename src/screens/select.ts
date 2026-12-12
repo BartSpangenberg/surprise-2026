@@ -17,7 +17,7 @@ export function showSelect(ui: HTMLElement, onStart: (players: [PlayerId, Player
     <div class="screen backdrop select-screen">
       <div class="title-block">
         <div class="kicker">⛳ Een spel over golf en geheimen</div>
-        <h1 class="logo">Golf-Confessions</h1>
+        <h1 class="logo">Op het matje</h1>
         <p class="tagline">Wie slecht golft, moet biechten.</p>
       </div>
       <div class="cards">

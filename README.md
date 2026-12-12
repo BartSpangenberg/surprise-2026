@@ -1,4 +1,4 @@
-# Golf-Confessions
+# Op het matje
 
 A 3D mini-golf party game for two players, Tom and Annemarie. Players take turns on 3, 6 or 9 themed holes, and the golf ball is always your partner's head. After every hole you answer a confession question: the worse you played, the darker the question. Random chaos makes it extra hard.
 
